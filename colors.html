@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gradient Background Generator</title>
+    <link rel="stylesheet" href="./colors.css" />
+</head>
+
+<body>
+    <div class="container">
+        <div class="color-pickers">
+            <button class="color-btn" id="color1-btn" style="background-color: #91F74D;">#91F74D</button>
+            <button class="color-btn" id="color2-btn" style="background-color: #3810E3; color: white;">#3810E3</button>
+        </div>
+        <div class="para">
+            <p>Click here to copy the code.</p>
+        </div>
+        <div class="code-snippet">
+        
+            <pre class="cssCode">background-image: linear-gradient(to right, rgb(145, 247, 77), rgb(56, 16, 227));</pre>
+        </div>
+        
+
+        <script>
+
+            let btn1 = document.getElementById("color1-btn")
+            let btn2 = document.getElementById("color2-btn")
+            let linear = document.querySelector(".cssCode")
+
+            let rgb1 = "rgb(145, 247, 77)"
+            let rgb2 = "rgb(56, 16, 227) "
+
+
+            const hexvalue = () => {
+                let hexcolorvalue = "0123456789abcdef";
+                let color = "#";
+
+                for (let i = 0; i < 6; i++) {
+                    color = color + hexcolorvalue[Math.floor(Math.random() * 16)];
+                }
+                return color;
+
+            }
+
+            const btnhandle1 = () => {
+                rgb1 = (hexvalue());
+                console.log(rgb1);
+                btn1.innerText = rgb1;
+                document.body.style.backgroundImage = `linear-gradient(to right, ${rgb1}, ${rgb2})`;
+                linear.innerHTML = `background-image:linear-gradient(to right, ${rgb1}, ${rgb2})`;
+            };
+
+            const btnhandle2 = () => {
+                rgb2 = (hexvalue());
+                console.log(rgb2);
+                btn2.innerText = rgb2;
+                document.body.style.backgroundImage = `linear-gradient(to right, ${rgb1}, ${rgb2})`;
+                linear.innerHTML = `background-image: linear-gradient(to right, ${rgb1},${rgb2})`;
+            };
+
+
+
+            btn1.addEventListener("click", btnhandle1)
+            btn2.addEventListener("click", btnhandle2)
+            linear.addEventListener("click",()=>{
+                navigator.clipboard.writeText(linear.innerText);
+                 alert("Copied the code");
+            })
+
+
+        </script>
+</body>
+
+</html>
